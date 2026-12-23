@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGAINAAKO - Accueil</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+nav a{color:#fff;margin:0 10px;text-decoration:none}
+.container{padding:20px;max-width:900px;margin:auto}
+.card{background:#fff;padding:15px;margin:10px 0;border-radius:10px}
+a.btn{display:inline-block;background:#111;color:#fff;padding:10px 15px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>NGAINAAKO</h1>
+<nav>
+<a href="/">Accueil</a>
+<a href="/communaute">Communauté</a>
+<a href="/connexion">Connexion</a>
+<a href="/inscription">Inscription</a>
+<a href="/profil">Profil</a>
+</nav>
+</header>
+<div class="container">
+<h2>Bienvenue sur NGAINAAKO</h2>
+<p>Découvrez les articles.</p>
+{% for d in details|default([]) %}
+<div class="card">
+<h3>{{ d[1] if d|length > 1 else d }}</h3>
+<p>{{ d[2] if d|length > 2 else '' }}</p>
+<a class="btn" href="/detail/{{ d[0] if d|length > 0 else '' }}">Voir détail</a>
+</div>
+{% endfor %}
+{% if not details|default([]) %}
+<p>Aucun article pour le moment.</p>
+{% endif %}
+</div>
+</body>
+</html>
