@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communauté - NGAINAAKO</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+header a{color:#fff;margin:0 10px;text-decoration:none}
+.container{max-width:700px;margin:20px auto;padding:10px}
+.card{background:#fff;padding:15px;margin:10px 0;border-radius:10px}
+textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{padding:12px 20px;background:#111;color:#fff;border:none;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>NGAINAAKO</h1><a href="/">Accueil</a><a href="/profil">Profil</a></header>
+<div class="container">
+<h2>Communauté</h2>
+{% if erreur %}<p style="color:red">{{ erreur }}</p>{% endif %}
+<form method="POST" action="/communaute">
+<textarea name="contenu" placeholder="Écris quelque chose..." rows="3" required></textarea>
+<button type="submit">Publier</button>
+</form>
+{% for p in publications|default([]) %}
+<div class="card">
+<p>{{ p[1] if p|length > 1 else p }}</p>
+<small>{{ p[2] if p|length > 2 else '' }}</small>
+</div>
+{% endfor %}
+{% if not publications|default([]) %}
+<p>Aucune publication pour le moment.</p>
+{% endif %}
+</div>
+</body>
+</html>
