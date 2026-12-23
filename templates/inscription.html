@@ -21,7 +21,7 @@ button{width:100%;padding:12px;background:#111;color:#fff;border:none;border-rad
 {% if erreur %}<p class="error">{{ erreur }}</p>{% endif %}
 <form method="POST" action="/inscription">
 <input type="text" name="nom" placeholder="Nom complet" required>
-<input type="email" name="email" placeholder="Email" required>
+<input type="tel" name="numero" placeholder="Numéro de téléphone" required>
 <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
 <button type="submit">S'inscrire</button>
 </form>
