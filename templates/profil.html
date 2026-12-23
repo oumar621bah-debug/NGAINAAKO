@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil - NGAINAAKO</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+header a{color:#fff;margin:0 10px;text-decoration:none}
+.box{max-width:500px;margin:30px auto;background:#fff;padding:20px;border-radius:10px}
+a.btn{display:inline-block;background:#111;color:#fff;padding:10px 15px;border-radius:8px;text-decoration:none;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>NGAINAAKO</h1><a href="/">Accueil</a><a href="/communaute">Communauté</a><a href="/deconnexion">Déconnexion</a></header>
+<div class="box">
+<h2>Mon Profil</h2>
+{% if utilisateur %}
+<p><b>Nom :</b> {{ utilisateur[1] if utilisateur|length > 1 else utilisateur }}</p>
+<p><b>Email :</b> {{ utilisateur[2] if utilisateur|length > 2 else '' }}</p>
+{% else %}
+<p>Connectez-vous pour voir votre profil.</p>
+<a class="btn" href="/connexion">Se connecter</a>
+{% endif %}
+<br><a class="btn" href="/">Retour à l'accueil</a>
+</div>
+</body>
+</html>
